@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "Neura S Link: A Battery-Free, Light-Harvesting Wearable Ring with Hybrid Optical-RF Telemetry and Self-Hosted AI Integration"
+message: "If you reference this research paper, architecture, or software, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: Sahu
+    given-names: Subrat
+version: 0.1.0-proto
+date-released: 2026-12-27
+license: LicenseRef-All-Rights-Reserved
+keywords:
+  - smart ring
+  - ambient light harvesting
+  - optical communication
+  - photoplethysmography
+  - respiratory sinus arrhythmia
+  - self-hosted ai
+  - ultra-low-power wearable
+repository-code: "https://github.com/subratsahu3/neura-s-link"
+url: "https://subratsahu3.github.io/neura-s-link/"

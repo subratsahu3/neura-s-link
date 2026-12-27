@@ -1,0 +1,65 @@
+name: CI & Publish Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Compile Python modules
+        run: python -m py_compile gateway/nsl_gateway/*.py gateway/tests/test_nsl_gateway.py
+      - name: Check JavaScript syntax
+        run: node --check web/app.js
+      - name: Validate netlist JSON & SVG logo
+        run: |
+          python -c "import json, xml.etree.ElementTree as ET; json.load(open('hardware/ring_flex_netlist.json')); ET.parse('web/logo.svg')"
+      - name: Run Python gateway tests
+        run: python -m unittest discover -s gateway/tests -v
+      - name: Build & run C99 reference firmware tests
+        run: |
+          gcc -std=c99 -Wall -Wextra -Werror -Ifirmware/include \
+            firmware/src/nsl_protocol.c firmware/src/nsl_power_fsm.c \
+            firmware/tests/test_firmware.c -o /tmp/nsl_fw_test
+          /tmp/nsl_fw_test
+
+  deploy-pages:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Bundle static site
+        run: |
+          mkdir -p _site
+          cp -r web/* _site/
+          cp hardware/ring_flex_netlist.json _site/ring_flex_netlist.json
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

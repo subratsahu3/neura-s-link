@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Neura S Link — Light-Powered AI Ring Studio</title>
+  <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a href="./" class="brand">
+      <img src="./logo.svg" alt="Neura S Link logo" class="brand-logo" />
+      <div>
+        <h1>Neura S Link</h1>
+        <p class="subtitle">By Subrat Sahu • Powered by light • Private local AI</p>
+      </div>
+    </a>
+    <nav class="nav-center" aria-label="Main navigation">
+      <a href="./" class="nav-tab active">Live Studio</a>
+      <a href="./paper.html" class="nav-tab">Research Paper &amp; Diagrams</a>
+    </nav>
+    <div class="status-pills">
+      <span class="pill" id="aiStatusPill">AI: Checking…</span>
+      <span class="pill pill-accent" id="transportPill">Link: Optical IR</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="hero-eyebrow">Human-Centered Wearable Lab • v0.1.0-proto</div>
+        <h2 class="hero-title">A ring that lives on light, listens to your pulse, and thinks with your own AI.</h2>
+        <p class="hero-desc">Explore how Neura S Link harvests ambient room light, measures heartbeat and breathing from a single optical sensor, shares daily activity rings, and syncs privately using short bursts of light.</p>
+        <div class="hero-chips">
+          <span class="chip">No charging dock</span>
+          <span class="chip">850 nm light + BLE/NFC</span>
+          <span class="chip">Heartbeat &amp; Breath (RSA)</span>
+          <span class="chip">Self-hosted AI ready</span>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a href="./paper.html" class="btn btn-primary">Read Research Paper</a>
+        <a href="#vitalsSection" class="btn">Try Pulse &amp; Breath</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="grid">
+    <!-- Left: Interactive 3D Ring Viewport -->
+    <section class="card ring-stage">
+      <div class="card-head">
+        <h2>3D Ring Visualizer</h2>
+        <span class="hint">Drag to rotate • Beams trigger on AI sync</span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="ringCanvas" width="540" height="390"></canvas>
+        <div class="ring-hud-overlay">
+          <div><span class="hud-label">SoC</span><strong id="hudSoc">68%</strong></div>
+          <div><span class="hud-label">Mode</span><strong id="hudMode">ACTIVE</strong></div>
+          <div><span class="hud-label">Harvest</span><strong id="hudHarvest">+43 µW</strong></div>
+        </div>
+      </div>
+      <div class="quick-actions">
+        <button id="btnOpticalPulse" class="btn btn-primary">Fire Optical Burst</button>
+        <button id="btnHapticTest" class="btn">Test Haptic Wave</button>
+        <button id="btnPresetOffice" class="btn btn-ghost">Office 500 lux</button>
+        <button id="btnPresetSun" class="btn btn-ghost">Outdoor 10k lux</button>
+      </div>
+    </section>
+
+    <!-- Right: Light-Harvesting & Optical Link Simulator -->
+    <section class="card">
+      <div class="card-head">
+        <h2>Power &amp; Light Link Simulator</h2>
+        <span class="badge" id="balanceBadge">Surplus</span>
+      </div>
+      <div class="controls-grid">
+        <label>
+          Ambient Light: <strong id="luxVal">500 lux</strong>
+          <input id="luxSlider" type="range" min="0" max="100" step="0.5" value="57.4" />
+        </label>
+        <label>
+          Light Source
+          <select id="lightSource">
+            <option value="led_indoor" selected>Indoor White LED</option>
+            <option value="fluorescent">Fluorescent Office</option>
+            <option value="shade">Window Shade</option>
+            <option value="sunlight">Direct Sunlight</option>
+          </select>
+        </label>
+        <label>
+          PV Cell Tech
+          <select id="pvTech">
+            <option value="perovskite_indoor" selected>Perovskite (29% indoor)</option>
+            <option value="gaas_multi">GaAs Multi-Junction (27%)</option>
+            <option value="asi_indoor">Amorphous Silicon (20%)</option>
+          </select>
+        </label>
+        <label>
+          Energy Storage
+          <select id="storageType">
+            <option value="solid_state_thin_film_3mah" selected>Solid-State Cell (3 mAh)</option>
+            <option value="supercap_100mf">Supercap (100 mF, Forever)</option>
+          </select>
+        </label>
+        <label>
+          Usage Profile
+          <select id="usageProfile">
+            <option value="idle">Idle Standby (6.5 µW)</option>
+            <option value="balanced" selected>Balanced Daily (25.3 µW)</option>
+            <option value="optical_burst">Frequent Optical Sync (42 µW)</option>
+            <option value="active_ai">Active AI + Biometrics (58 µW)</option>
+          </select>
+        </label>
+        <label>
+          Optical Distance: <strong id="distVal">10 cm</strong>
+          <input id="distSlider" type="range" min="1" max="50" value="10" />
+        </label>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi"><span>Net Harvest</span><strong id="kpiHarvest">--</strong></div>
+        <div class="kpi"><span>Avg Draw</span><strong id="kpiDraw">--</strong></div>
+        <div class="kpi"><span>Optical Rate</span><strong id="kpiBitrate">--</strong></div>
+        <div class="kpi"><span>Dark Autonomy</span><strong id="kpiDark">--</strong></div>
+      </div>
+
+      <div class="chart-wrap">
+        <div class="chart-title">24-Hour SoC Trajectory (diurnal indoor cycle)</div>
+        <canvas id="socChart" width="520" height="145"></canvas>
+      </div>
+    </section>
+
+    <!-- Full-Width: Live Heartbeat (PPG) & Breath Measurement -->
+    <section class="card card-wide" id="vitalsSection">
+      <div class="card-head">
+        <h2>Live Heartbeat &amp; Breath Measurement</h2>
+        <div class="preset-row">
+          <button class="btn btn-ghost vit-preset" data-preset="calm">Calm</button>
+          <button class="btn btn-ghost vit-preset" data-preset="focus">Focus</button>
+          <button class="btn btn-ghost vit-preset" data-preset="post_run">Post-Run</button>
+          <button class="btn btn-ghost vit-preset" data-preset="stress">Stress</button>
+          <button class="btn btn-ghost vit-preset" data-preset="sleep">Deep Sleep</button>
+          <button id="btnMeasureBurst" class="btn btn-primary">Measure 10s Burst</button>
+        </div>
+      </div>
+
+      <div class="vitals-layout">
+        <div class="waveform-panel">
+          <div class="wave-head">
+            <span class="heart-indicator"><span class="heart-dot" id="heartDot"></span> PPG Pulse Waveform (Heartbeat)</span>
+            <strong id="vitHrBadge">-- bpm</strong>
+          </div>
+          <canvas id="ppgCanvas" width="540" height="120"></canvas>
+
+          <div class="wave-head" style="margin-top:10px">
+            <span class="breath-indicator">Respiration Wave (RSA from PPG • 0 µW extra)</span>
+            <strong id="vitBreathBadge">-- /min</strong>
+          </div>
+          <canvas id="breathCanvas" width="540" height="100"></canvas>
+        </div>
+
+        <div class="vitals-side">
+          <div class="pacer-box">
+            <div class="pacer-orb-wrap">
+              <div class="pacer-orb" id="pacerOrb"></div>
+              <span class="pacer-phase" id="pacerPhase">Inhale</span>
+            </div>
+            <label style="width:100%;font-size:0.74rem;color:var(--muted);display:flex;flex-direction:column;gap:4px;">
+              Guided Breath Pacer
+              <select id="pacerSelect">
+                <option value="off">Free Breathing</option>
+                <option value="resonant" selected>Resonant 5-5 (6/min)</option>
+                <option value="box">Box 4-4-4-4</option>
+                <option value="relax_478">4-7-8 Relax</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="kpi-row vit-kpis">
+            <div class="kpi"><span>IBI (R-R)</span><strong id="vitIbi">--</strong></div>
+            <div class="kpi"><span>Coherence</span><strong id="vitCoherence">--</strong></div>
+            <div class="kpi"><span>Signal SQI</span><strong id="vitSqi">--</strong></div>
+            <div class="kpi"><span>10s Burst</span><strong id="vitCost">--</strong></div>
+          </div>
+
+          <div class="controls-grid vit-sliders">
+            <label>Heartbeat: <strong id="vitHrVal">64 bpm</strong>
+              <input id="vitHrSlider" type="range" min="45" max="180" value="64" />
+            </label>
+            <label>Breath Rate: <strong id="vitRespVal">11.5 /min</strong>
+              <input id="vitRespSlider" type="range" min="4" max="32" step="0.5" value="11.5" />
+            </label>
+          </div>
+
+          <div class="packet-box" style="margin-top:8px">
+            <div><span class="pkt-lbl">Measure Status</span><code id="vitStatusLine">Live PPG RSA stream ready.</code></div>
+            <div><span class="pkt-lbl">12B Vitals Frame</span><code id="vitFrameHex">—</code></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Full-Width: Daily Fitness, Activity Rings & Recovery -->
+    <section class="card card-wide">
+      <div class="card-head">
+        <h2>Fitness, Recovery &amp; Daily Activity Rings</h2>
+        <div class="preset-row">
+          <button class="btn btn-ghost fit-preset" data-preset="desk_day">Desk Day</button>
+          <button class="btn btn-ghost fit-preset" data-preset="morning_run">Morning Run</button>
+          <button class="btn btn-ghost fit-preset" data-preset="hiit_outdoor">HIIT Outdoor</button>
+          <button class="btn btn-ghost fit-preset" data-preset="recovery_sleep">Sleep Recovery</button>
+        </div>
+      </div>
+
+      <div class="fitness-layout">
+        <div class="rings-panel">
+          <canvas id="activityRings" width="220" height="220"></canvas>
+          <div class="ring-legend">
+            <div><span class="swatch swatch-move"></span>Move <strong id="ringMoveVal">--</strong></div>
+            <div><span class="swatch swatch-ex"></span>Exercise <strong id="ringExVal">--</strong></div>
+            <div><span class="swatch swatch-stand"></span>Stand <strong id="ringStandVal">--</strong></div>
+          </div>
+        </div>
+
+        <div class="fitness-center">
+          <div class="kpi-row fit-kpis">
+            <div class="kpi"><span>Readiness</span><strong id="fitReadiness">--</strong></div>
+            <div class="kpi"><span>Steps / Dist</span><strong id="fitSteps">--</strong></div>
+            <div class="kpi"><span>HR Zone</span><strong id="fitZone">--</strong></div>
+            <div class="kpi"><span>Sleep / HRV</span><strong id="fitSleepHrv">--</strong></div>
+          </div>
+
+          <div class="fit-controls">
+            <label>Steps <input id="fitStepsIn" type="number" min="0" max="65000" value="6420" /></label>
+            <label>Active kcal <input id="fitKcalIn" type="number" min="0" max="5000" value="310" /></label>
+            <label>Exercise min <input id="fitExIn" type="number" min="0" max="300" value="22" /></label>
+            <label>Stand hrs <input id="fitStandIn" type="number" min="0" max="24" value="9" /></label>
+            <label>HRV (ms) <input id="fitHrvIn" type="number" min="10" max="200" value="58" /></label>
+            <label>Sleep (hrs) <input id="fitSleepIn" type="number" step="0.1" min="0" max="14" value="7.2" /></label>
+            <label class="checkbox-lbl"><input id="fitWorkoutCheck" type="checkbox" /> 1Hz Workout Mode</label>
+          </div>
+
+          <div class="packet-box">
+            <div><span class="pkt-lbl">Power Impact</span><code id="fitPowerNote">--</code></div>
+            <div><span class="pkt-lbl">16B Fitness Frame</span><code id="fitFrameHex">—</code></div>
+          </div>
+        </div>
+
+        <div class="parity-panel">
+          <div class="chart-title">Sleep Stages &amp; Sensor Notes</div>
+          <div class="stage-bar" id="sleepStageBar"></div>
+          <div class="stage-labels" id="sleepStageLabels">—</div>
+          <ul class="parity-list">
+            <li><span class="ok">●</span> Steps, distance &amp; active kcal (BMA400, 3.5 µW)</li>
+            <li><span class="ok">●</span> HR, RHR, HRV, SpO₂ &amp; skin temp trend</li>
+            <li><span class="ok">●</span> Move / Exercise / Stand rings + Zone haptics</li>
+            <li><span class="ok">●</span> Sleep staging &amp; Readiness (off-ring AI)</li>
+            <li><span class="warn">○</span> GPS via phone • ECG targeted for v2 bezel</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Left: AI Command & Optical Packet Inspector -->
+    <section class="card">
+      <div class="card-head">
+        <h2>Self-Hosted AI Command Bridge</h2>
+        <span class="hint" id="aiModelHint">Ollama / vLLM / offline sim</span>
+      </div>
+      <div class="ai-form">
+        <input id="promptInput" type="text" maxlength="200" placeholder="Ask your ring AI (e.g. 'Check my heart rate & solar status')" value="Check my energy harvest and vitals" />
+        <button id="btnSendAi" class="btn btn-primary">Send via Ring</button>
+      </div>
+      <div class="telemetry-mini">
+        <label>Gesture
+          <select id="gestureSelect">
+            <option value="double_tap">Double Tap</option>
+            <option value="ptt_hold">PTT Voice Hold</option>
+            <option value="single_tap">Single Tap</option>
+            <option value="wrist_tilt">Wrist Tilt</option>
+          </select>
+        </label>
+        <label>HR (bpm) <input id="hrInput" type="number" min="40" max="200" value="72" /></label>
+        <label>SpO₂ (%) <input id="spo2Input" type="number" min="80" max="100" value="98" /></label>
+        <label class="checkbox-lbl"><input id="optHubCheck" type="checkbox" checked /> Optical Hub</label>
+      </div>
+      <div class="ai-response" id="aiResponseBox">
+        <div class="ai-reply-text">Ready. Send a command to encode an NSL v1 frame, query your AI model, and play back the ring's haptic + LED cue.</div>
+        <div class="ai-meta" id="aiMeta">—</div>
+      </div>
+      <div class="packet-box">
+        <div><span class="pkt-lbl">Uplink Hex</span><code id="uplinkHex">—</code></div>
+        <div><span class="pkt-lbl">Downlink Hex</span><code id="downlinkHex">—</code></div>
+        <div><span class="pkt-lbl">Manchester OOK</span><code id="manchHex">—</code></div>
+      </div>
+    </section>
+
+    <!-- Bottom Right: Hardware BOM & Power Rails -->
+    <section class="card">
+      <div class="card-head">
+        <h2>Hardware BOM &amp; Rigid-Flex Spec</h2>
+        <span class="hint" id="bomSummary">Loading netlist…</span>
+      </div>
+      <div class="table-scroll">
+        <table id="bomTable">
+          <thead>
+            <tr><th>Ref</th><th>Part</th><th>Rail</th><th>Avg µW</th><th>Est $</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <img src="./logo.svg" alt="Neura S Link" />
+      <span>Neura S Link</span>
+    </div>
+    <div>Author: <strong>Subrat Sahu</strong> • &copy; 2026 Subrat Sahu. All rights reserved. • <a href="./paper.html" style="color:var(--teal);font-weight:600;text-decoration:none;">Research Paper &amp; Diagrams →</a></div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Neura S Link — Research Paper &amp; Technical Diagrams</title>
+  <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+  <style>
+    :root {
+      --bg: #f7f4ee;
+      --paper: #ffffff;
+      --ink: #1a1e24;
+      --muted: #5b6370;
+      --border: #e3ddd2;
+      --teal: #0f766e;
+      --teal-soft: #e6f4f2;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --coral: #be4b5a;
+      --slate: #334155;
+      --serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--ink);
+      font-family: var(--sans); line-height: 1.65;
+    }
+
+    .nav {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 24px;
+      background: rgba(247, 244, 238, 0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 700; }
+    .nav-brand img { width: 32px; height: 32px; }
+    .nav-links { display: flex; gap: 10px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+      text-decoration: none; cursor: pointer;
+      border: 1px solid var(--border); background: var(--paper); color: var(--ink);
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .btn:hover { background: #efebe2; }
+    .btn-primary { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .btn-primary:hover { background: #0d625c; }
+
+    .paper {
+      max-width: 920px; margin: 28px auto 64px; padding: 52px 58px;
+      background: var(--paper); border: 1px solid var(--border); border-radius: 18px;
+      box-shadow: 0 18px 48px rgba(26, 30, 36, 0.06);
+    }
+    @media (max-width: 720px) { .paper { padding: 28px 22px; margin: 14px 10px 40px; } }
+
+    .eyebrow {
+      font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--teal); font-weight: 700; margin-bottom: 10px;
+    }
+    h1.paper-title {
+      font-family: var(--serif); font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      line-height: 1.22; margin: 0 0 14px; font-weight: 700; color: #12151a;
+    }
+    .meta {
+      display: flex; flex-wrap: wrap; gap: 8px 20px;
+      font-size: 0.84rem; color: var(--muted);
+      padding-bottom: 22px; border-bottom: 2px solid var(--ink); margin-bottom: 26px;
+    }
+    .abstract-box {
+      background: #faf8f4; border-left: 4px solid var(--teal);
+      padding: 18px 22px; border-radius: 0 12px 12px 0; margin-bottom: 30px;
+    }
+    .abstract-box h2 { margin: 0 0 6px; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); }
+    .abstract-box p { margin: 0; font-size: 0.94rem; }
+
+    h2.sec {
+      font-family: var(--serif); font-size: 1.42rem; margin: 36px 0 10px;
+      padding-bottom: 6px; border-bottom: 1px solid var(--border); color: #14181e;
+    }
+    h3 { font-size: 1.02rem; margin: 22px 0 8px; color: var(--slate); }
+    p { margin: 0 0 13px; font-size: 0.96rem; color: #2b313a; }
+    ul { margin: 0 0 14px; padding-left: 22px; font-size: 0.94rem; color: #2b313a; }
+    li { margin-bottom: 5px; }
+    code { font-family: var(--mono); font-size: 0.86em; background: #f2efe9; padding: 1px 5px; border-radius: 4px; color: #0f5650; }
+
+    .eq {
+      background: #faf8f4; border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px 18px; margin: 14px 0 18px; text-align: center;
+      font-family: var(--serif); font-style: italic; font-size: 1.06rem; color: #14181e;
+    }
+
+    figure {
+      margin: 22px 0 26px; padding: 16px;
+      background: #fcfbf8; border: 1px solid var(--border); border-radius: 14px;
+    }
+    figure svg { width: 100%; height: auto; display: block; }
+    figcaption {
+      margin-top: 10px; font-size: 0.82rem; color: var(--muted); line-height: 1.45;
+    }
+    figcaption strong { color: var(--ink); }
+
+    table {
+      width: 100%; border-collapse: collapse; margin: 14px 0 20px; font-size: 0.86rem;
+    }
+    th, td { padding: 9px 11px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f4f1ea; font-weight: 700; color: var(--ink); font-size: 0.8rem; }
+    tr.highlight td { background: var(--teal-soft); font-weight: 600; }
+
+    .refs { font-size: 0.85rem; color: var(--muted); padding-left: 20px; }
+    .refs li { margin-bottom: 6px; }
+
+    .paper-footer {
+      margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem; color: var(--muted);
+    }
+
+    @media print {
+      body { background: #fff; }
+      .nav { display: none; }
+      .paper { margin: 0; border: none; box-shadow: none; padding: 0; max-width: 100%; }
+      figure { break-inside: avoid; }
+      h2.sec { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a href="./" class="nav-brand">
+      <img src="./logo.svg" alt="Neura S Link" />
+      <span>Neura S Link</span>
+    </a>
+    <div class="nav-links">
+      <a href="./" class="btn">← Live Studio</a>
+      <button onclick="window.print()" class="btn btn-primary">Print / Save PDF</button>
+    </div>
+  </nav>
+
+  <article class="paper">
+    <div class="eyebrow">Technical Research Paper • v0.1.0-proto</div>
+    <h1 class="paper-title">Neura S Link: A Battery-Free, Light-Harvesting Wearable Ring with Hybrid Optical-RF Telemetry and Self-Hosted AI Integration</h1>
+    <div class="meta">
+      <span><strong>Author:</strong> Subrat Sahu</span>
+      <span><strong>Date:</strong> December 2026</span>
+      <span><strong>Rights:</strong> &copy; 2026 Subrat Sahu. All rights reserved.</span>
+    </div>
+
+    <div class="abstract-box">
+      <h2>Abstract</h2>
+      <p>Conventional smart wearables trade daily convenience for frequent charging and cloud dependency, sending intimate health signals to third-party servers. We present <strong>Neura S Link</strong>, a charge-free smart ring powered solely by ambient indoor and outdoor light. Four curved indoor-optimized photovoltaic arcs (~2.2 cm²) coupled with fractional-V<sub>oc</sub> MPPT harvesting deliver a net <strong>43.2 µW</strong> under ordinary 500 lux office lighting—exceeding the balanced sensing budget (<strong>25.7 µW</strong> including storage leakage) by <strong>+17.5 µW</strong> for indefinite charge-free operation. To bring powerful AI onto a microwatt wearable, inference lives on the user's own PC or phone via a local gateway, connected through a compact 12–140 byte binary protocol (<code>NSL v1</code>) prioritizing directional 850 nm infrared Manchester-OOK light bursts with BLE 5.4 and passive NFC fallbacks. Both <strong>heartbeat (PPG)</strong> and <strong>breathing rate (RSA)</strong> are extracted from one optical sensor at zero extra hardware power.</p>
+    </div>
+
+    <h2 class="sec">1. Introduction &amp; Motivation</h2>
+    <p>Worn on the finger, a smart ring sits directly against the palmar digital arteries, giving cleaner optical blood-volume readings than the wrist while weighing only 2.6–3.4 g. Yet mainstream rings still face three unsolved limitations: weekly plug-in charging, always-on omnidirectional radio leakage, and cloud AI lock-in.</p>
+    <p>Neura S Link resolves all three by matching every task to its honest physical energy scale: <em>capture microwatts and sense gently on the finger; transmit privately with short bursts of light; think powerfully on hardware you own.</em></p>
+
+    <h2 class="sec">2. End-to-End System Architecture</h2>
+    <p>Figure 1 illustrates the complete data and power separation between the microwatt ring node and the watt-scale user-owned companion host running a self-hosted AI model (Ollama, vLLM, or llama.cpp).</p>
+
+    <figure>
+      <svg viewBox="0 0 820 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Neura S Link System Architecture Diagram">
+        <defs>
+          <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+          </marker>
+          <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309" />
+          </marker>
+        </defs>
+
+        <!-- Ring boundary -->
+        <rect x="14" y="20" width="465" height="260" rx="18" fill="#f8f6f1" stroke="#0f766e" stroke-width="2" stroke-dasharray="6 4" />
+        <text x="30" y="44" font-size="12" font-weight="700" fill="#0f766e">NEURA S LINK RING  (Microwatt Edge Node • 25.7 µW Balanced)</text>
+
+        <!-- Host boundary -->
+        <rect x="546" y="20" width="260" height="260" rx="18" fill="#eef6f5" stroke="#334155" stroke-width="2" />
+        <text x="562" y="44" font-size="12" font-weight="700" fill="#1a1e24">YOUR COMPANION HOST  (Watt Scale)</text>
+
+        <!-- Power Row -->
+        <rect x="34" y="64" width="124" height="58" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+        <text x="96" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">4-Arc PV Band</text>
+        <text x="96" y="106" text-anchor="middle" font-size="9.5" fill="#92400e">2.2 cm² Perovskite/a-Si</text>
+
+        <rect x="184" y="64" width="128" height="58" rx="10" fill="#fff7ed" stroke="#c27803" stroke-width="1.5" />
+        <text x="248" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9a3412">MPPT PMIC</text>
+        <text x="248" y="106" text-anchor="middle" font-size="9.5" fill="#9a3412">e-peas AEM10941</text>
+
+        <rect x="338" y="64" width="122" height="58" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="1.5" />
+        <text x="399" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a1e24">Energy Buffer</text>
+        <text x="399" y="106" text-anchor="middle" font-size="9.5" fill="#5b6370">100 mF Cap / 3 mAh</text>
+
+        <line x1="158" y1="93" x2="180" y2="93" stroke="#b45309" stroke-width="2" marker-end="url(#arrAmber)" />
+        <line x1="312" y1="93" x2="334" y2="93" stroke="#b45309" stroke-width="2" marker-end="url(#arrAmber)" />
+
+        <!-- MCU -->
+        <rect x="174" y="148" width="150" height="62" rx="12" fill="#0f766e" />
+        <text x="249" y="175" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Nordic nRF54L15</text>
+        <text x="249" y="193" text-anchor="middle" font-size="9.5" fill="#ccfbf1">MCU • BLE 5.4 • NFC • FSM</text>
+
+        <!-- Power down to MCU -->
+        <path d="M 399 122 L 399 138 L 249 138 L 249 144" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#arrAmber)" />
+
+        <!-- Sensors & Haptics -->
+        <rect x="34" y="148" width="116" height="52" rx="10" fill="#ffffff" stroke="#be4b5a" stroke-width="1.5" />
+        <text x="92" y="171" text-anchor="middle" font-size="11" font-weight="700" fill="#881337">Sensors</text>
+        <text x="92" y="187" text-anchor="middle" font-size="9" fill="#5b6370">PPG • Temp • IMU</text>
+
+        <rect x="34" y="214" width="116" height="48" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.5" />
+        <text x="92" y="236" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Feedback</text>
+        <text x="92" y="250" text-anchor="middle" font-size="9" fill="#5b6370">Micro-LRA • LED</text>
+
+        <!-- Optical & Wireless Transceivers -->
+        <rect x="348" y="148" width="112" height="50" rx="10" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.6" />
+        <text x="404" y="170" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0f766e">850 nm Optical</text>
+        <text x="404" y="185" text-anchor="middle" font-size="9" fill="#334155">IR LED + PIN PD</text>
+
+        <rect x="348" y="212" width="112" height="50" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" />
+        <text x="404" y="234" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1e293b">BLE 5.4 / NFC</text>
+        <text x="404" y="249" text-anchor="middle" font-size="9" fill="#5b6370">Fallback &amp; Wake</text>
+
+        <line x1="150" y1="174" x2="170" y2="174" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrTeal)" />
+        <path d="M 174 196 L 160 196 L 160 238 L 154 238" fill="none" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrTeal)" />
+        <line x1="324" y1="173" x2="344" y2="173" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrTeal)" marker-start="url(#arrTeal)" />
+        <path d="M 324 196 L 336 196 L 336 237 L 344 237" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrTeal)" marker-start="url(#arrTeal)" />
+
+        <!-- Host Blocks -->
+        <rect x="572" y="72" width="208" height="54" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.5" />
+        <text x="676" y="95" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">Optical / Phone Hub</text>
+        <text x="676" y="112" text-anchor="middle" font-size="9.5" fill="#5b6370">IR Desk Pad • Phone Sensor • BLE</text>
+
+        <rect x="572" y="146" width="208" height="54" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.5" />
+        <text x="676" y="169" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a1e24">NSL Gateway Bridge</text>
+        <text x="676" y="186" text-anchor="middle" font-size="9.5" fill="#5b6370">CRC-16 • Replay Guard • Vitals</text>
+
+        <rect x="572" y="218" width="208" height="46" rx="10" fill="#1a1e24" />
+        <text x="676" y="239" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">Self-Hosted AI Model</text>
+        <text x="676" y="254" text-anchor="middle" font-size="9" fill="#cbd5e1">Ollama • vLLM • llama.cpp (Local)</text>
+
+        <line x1="676" y1="126" x2="676" y2="142" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrTeal)" marker-start="url(#arrTeal)" />
+        <line x1="676" y1="200" x2="676" y2="214" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrTeal)" marker-start="url(#arrTeal)" />
+
+        <!-- Wireless/Optical Bridge Arrows -->
+        <path d="M 460 170 C 510 170, 505 99, 568 99" fill="none" stroke="#0f766e" stroke-width="2.4" marker-end="url(#arrTeal)" marker-start="url(#arrTeal)" />
+        <text x="513" y="122" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">Light</text>
+        <text x="513" y="133" text-anchor="middle" font-size="8.5" fill="#5b6370">2–35 cm</text>
+
+        <path d="M 460 237 C 508 237, 512 173, 568 173" fill="none" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrTeal)" marker-start="url(#arrTeal)" />
+        <text x="513" y="228" text-anchor="middle" font-size="8.8" fill="#475569">BLE / NFC</text>
+      </svg>
+      <figcaption><strong>Figure 1.</strong> End-to-end architecture separating microwatt light harvesting and physiological sensing on the ring from sovereign watt-scale AI inference on the user's own companion device.</figcaption>
+    </figure>
+
+    <h2 class="sec">3. Mechanical &amp; Rigid-Flex Ring Design</h2>
+    <p>Four rigid PCB islands connect across 0.12 mm flexible polyimide bridges inside a Grade 5 titanium inner liner and scratch-resistant sapphire/epoxy outer shell (2.30 mm total radial thickness, US Size 9 baseline).</p>
+
+    <figure>
+      <svg viewBox="0 0 820 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Neura S Link Radial Cross-Section Diagram">
+        <!-- Concentric ring cross-section (left) -->
+        <g transform="translate(175,132)">
+          <!-- Outer ambient halo -->
+          <circle r="108" fill="#fef3c7" fill-opacity="0.38" stroke="#f59e0b" stroke-width="1" stroke-dasharray="4 3" />
+          <!-- Sapphire + Epoxy outer lens -->
+          <circle r="92" fill="none" stroke="#d9d2c5" stroke-width="10" />
+          <!-- 4 PV Arc strips -->
+          <path d="M -62 -62 A 88 88 0 0 1 -20 -86" fill="none" stroke="#0f766e" stroke-width="7" stroke-linecap="round" />
+          <path d="M 20 -86 A 88 88 0 0 1 62 -62" fill="none" stroke="#0f766e" stroke-width="7" stroke-linecap="round" />
+          <path d="M 62 62 A 88 88 0 0 1 86 -14" fill="none" stroke="#0f766e" stroke-width="7" stroke-linecap="round" />
+          <path d="M -86 -14 A 88 88 0 0 1 -62 62" fill="none" stroke="#0f766e" stroke-width="7" stroke-linecap="round" />
+          <!-- Rigid-flex & storage cavity -->
+          <circle r="76" fill="none" stroke="#334155" stroke-width="11" />
+          <!-- Inner titanium liner -->
+          <circle r="67" fill="#f7f4ee" stroke="#94a3b8" stroke-width="5" />
+          <!-- RF seam gap at 3:30 -->
+          <rect x="61" y="-4" width="12" height="8" fill="#f7f4ee" />
+          <!-- Optical crown dome (12 o'clock) -->
+          <circle cx="0" cy="-91" r="10" fill="#1a1e24" stroke="#f59e0b" stroke-width="2" />
+          <circle cx="0" cy="-91" r="3.5" fill="#22d3ee" />
+          <!-- PPG inner window (6 o'clock) -->
+          <rect x="-14" y="62" width="28" height="9" rx="4" fill="#be4b5a" />
+          <!-- Center label -->
+          <text x="0" y="-4" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1e24">19.0 mm ID</text>
+          <text x="0" y="13" text-anchor="middle" font-size="9.5" fill="#5b6370">23.6 mm OD • 2.3 mm wall</text>
+        </g>
+
+        <!-- Callouts (right) -->
+        <g font-size="11.5" fill="#1e293b">
+          <text x="355" y="42" font-weight="700" fill="#0f766e">4-Island Rigid-Flex Layout (US Size 9 Baseline)</text>
+
+          <rect x="355" y="58" width="430" height="36" rx="8" fill="#eef6f5" stroke="#cce5e2" />
+          <circle cx="372" cy="76" r="5" fill="#1a1e24" />
+          <text x="386" y="74" font-weight="700">12 o'clock — Optical Crown &amp; RF</text>
+          <text x="386" y="88" font-size="10" fill="#5b6370">850 nm IR LED, PIN photodiode, crosstalk baffle, micro-RGB dot</text>
+
+          <rect x="355" y="102" width="430" height="36" rx="8" fill="#fef9ec" stroke="#f2dfb3" />
+          <circle cx="372" cy="120" r="5" fill="#d97706" />
+          <text x="386" y="118" font-weight="700">3 o'clock — Power Harvesting Island</text>
+          <text x="386" y="132" font-size="10" fill="#5b6370">AEM10941 MPPT, anti-shade Schottky diodes, non-metallic RF seam</text>
+
+          <rect x="355" y="146" width="430" height="36" rx="8" fill="#fdf2f4" stroke="#f1cfd5" />
+          <circle cx="372" cy="164" r="5" fill="#be4b5a" />
+          <text x="386" y="162" font-weight="700">6 o'clock — Compute &amp; Inner Biometrics</text>
+          <text x="386" y="176" font-size="10" fill="#5b6370">nRF54L15 MCU, PPG finger-artery window, TMP117 temp, BMA400 IMU</text>
+
+          <rect x="355" y="190" width="430" height="36" rx="8" fill="#f3f4f6" stroke="#d9dce1" />
+          <circle cx="372" cy="208" r="5" fill="#334155" />
+          <text x="386" y="206" font-weight="700">9 o'clock — Tactile &amp; Optional Voice Burst</text>
+          <text x="386" y="220" font-size="10" fill="#5b6370">4 mm micro-LRA haptic actuator + ePTFE-vented PDM microphone port</text>
+        </g>
+      </svg>
+      <figcaption><strong>Figure 2.</strong> Radial cross-section of the Neura S Link ring showing the four segmented light-harvesting arcs, recessed optical transceiver dome, RF seam gap for BLE/NFC transmission, and inner PPG window.</figcaption>
+    </figure>
+
+    <h2 class="sec">4. Ambient Light Energy Budget</h2>
+    <p>Harvested net electrical power is modeled with indoor-optimized perovskite photovoltaics (29% PCE), a finger orientation factor of 0.55, and 82% MPPT-plus-buck efficiency:</p>
+    <div class="eq">P<sub>net</sub> = min(P<sub>cap</sub>, &eta;<sub>mppt</sub> &middot; (E<sub>v</sub> / 1000) &middot; K<sub>irr</sub> &middot; A<sub>pv</sub> &middot; f<sub>orient</sub> &middot; &eta;<sub>pce</sub> &middot; S<sub>match</sub>)</div>
+
+    <figure>
+      <svg viewBox="0 0 820 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Harvested Power vs Balanced Ring Load Chart">
+        <!-- Axes -->
+        <line x1="150" y1="22" x2="150" y2="190" stroke="#94a3b8" stroke-width="1.2" />
+        <line x1="150" y1="190" x2="780" y2="190" stroke="#94a3b8" stroke-width="1.2" />
+
+        <!-- Balanced Draw Threshold (25.7 uW -> log scale approx) -->
+        <!-- Scale: 0..1000 uW mapped softly on log10: x = 150 + (log10(max(1,val))/3.2)*590 -->
+        <line x1="410" y1="20" x2="410" y2="190" stroke="#be4b5a" stroke-width="2" stroke-dasharray="5 4" />
+        <text x="410" y="14" text-anchor="middle" font-size="10" font-weight="700" fill="#be4b5a">Balanced Load: 25.7 µW</text>
+
+        <!-- Bars -->
+        <g font-size="11" fill="#1e293b">
+          <text x="140" y="45" text-anchor="end">Bedroom (20 lux)</text>
+          <rect x="150" y="32" width="42" height="19" rx="4" fill="#cbd5e1" />
+          <text x="200" y="46" font-size="10" fill="#5b6370">1.7 µW (buffer drawdown)</text>
+
+          <text x="140" y="75" text-anchor="end">Living Room (150 lux)</text>
+          <rect x="150" y="62" width="205" height="19" rx="4" fill="#f59e0b" fill-opacity="0.7" />
+          <text x="363" y="76" font-size="10" fill="#5b6370">13.0 µW</text>
+
+          <text x="140" y="105" text-anchor="end" font-weight="700">Office Desk (500 lux)</text>
+          <rect x="150" y="92" width="301" height="19" rx="4" fill="#0f766e" />
+          <text x="459" y="106" font-size="10" font-weight="700" fill="#0f766e">43.2 µW (+17.5 µW surplus)</text>
+
+          <text x="140" y="135" text-anchor="end">Studio (1,000 lux)</text>
+          <rect x="150" y="122" width="356" height="19" rx="4" fill="#0f766e" fill-opacity="0.88" />
+          <text x="514" y="136" font-size="10" fill="#0f766e">86.3 µW</text>
+
+          <text x="140" y="165" text-anchor="end">Window Shade (5k lux)</text>
+          <rect x="150" y="152" width="525" height="19" rx="4" fill="#0d9488" />
+          <text x="683" y="166" font-size="10" fill="#0f766e">710 µW</text>
+        </g>
+
+        <!-- Tick Labels -->
+        <g font-size="9.5" fill="#64748b" text-anchor="middle">
+          <text x="150" y="207">1 µW</text>
+          <text x="334" y="207">10 µW</text>
+          <text x="519" y="207">100 µW</text>
+          <text x="703" y="207">1,000 µW (1 mW)</text>
+        </g>
+        <text x="465" y="224" text-anchor="middle" font-size="9.5" fill="#64748b">Logarithmic Scale — Net Harvested Power After MPPT + Buck Regulation</text>
+      </svg>
+      <figcaption><strong>Figure 3.</strong> Net harvested power across everyday lighting environments compared to the 25.7 µW balanced continuous budget. Ordinary indoor office light yields a self-sustaining surplus, while brief outdoor exposure rapidly refills the energy buffer.</figcaption>
+    </figure>
+
+    <h2 class="sec">5. Hybrid Protocol (<code>NSL v1</code>) &amp; Optical Link</h2>
+    <p>Every frame uses the same compact binary layout (12–140 bytes) over optical IR Manchester-OOK, BLE 5.4 GATT, and NFC Type 2 records. Manchester encoding (<code>1 &rarr; 10</code>, <code>0 &rarr; 01</code>) guarantees DC balance and rejects 100/120 Hz indoor lamp flicker.</p>
+
+    <figure>
+      <svg viewBox="0 0 820 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NSL v1 Binary Frame Layout and Manchester Coding">
+        <!-- Frame cells -->
+        <g font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">
+          <rect x="20" y="24" width="76" height="44" rx="6" fill="#1a1e24" />
+          <text x="58" y="43" fill="#fff" font-weight="700">MAGIC</text>
+          <text x="58" y="59" fill="#fbbf24" font-size="9.5">2B (0x4E53)</text>
+
+          <rect x="102" y="24" width="54" height="44" rx="6" fill="#334155" />
+          <text x="129" y="43" fill="#fff" font-weight="700">VER</text>
+          <text x="129" y="59" fill="#cbd5e1" font-size="9.5">1B</text>
+
+          <rect x="162" y="24" width="66" height="44" rx="6" fill="#0f766e" />
+          <text x="195" y="43" fill="#fff" font-weight="700">TYPE</text>
+          <text x="195" y="59" fill="#ccfbf1" font-size="9.5">1B (0x01..1F)</text>
+
+          <rect x="234" y="24" width="64" height="44" rx="6" fill="#0d9488" />
+          <text x="266" y="43" fill="#fff" font-weight="700">FLAGS</text>
+          <text x="266" y="59" fill="#ccfbf1" font-size="9.5">1B (Tx/Ack)</text>
+
+          <rect x="304" y="24" width="66" height="44" rx="6" fill="#475569" />
+          <text x="337" y="43" fill="#fff" font-weight="700">SEQ</text>
+          <text x="337" y="59" fill="#e2e8f0" font-size="9.5">2B BE</text>
+
+          <rect x="376" y="24" width="74" height="44" rx="6" fill="#64748b" />
+          <text x="413" y="43" fill="#fff" font-weight="700">NONCE</text>
+          <text x="413" y="59" fill="#e2e8f0" font-size="9.5">2B Replay</text>
+
+          <rect x="456" y="24" width="52" height="44" rx="6" fill="#b45309" />
+          <text x="482" y="43" fill="#fff" font-weight="700">LEN</text>
+          <text x="482" y="59" fill="#fef3c7" font-size="9.5">1B</text>
+
+          <rect x="514" y="24" width="194" height="44" rx="6" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.5" />
+          <text x="611" y="43" fill="#0f766e" font-weight="700">PAYLOAD (0–128 B)</text>
+          <text x="611" y="59" fill="#334155" font-size="9.5">Prompt • 16B Fitness • 12B Vitals</text>
+
+          <rect x="714" y="24" width="86" height="44" rx="6" fill="#be4b5a" />
+          <text x="757" y="43" fill="#fff" font-weight="700">CRC-16</text>
+          <text x="757" y="59" fill="#ffe4e6" font-size="9.5">2B CCITT</text>
+        </g>
+
+        <!-- Manchester waveform illustration -->
+        <text x="20" y="99" font-size="11" font-weight="700" fill="#334155">Optical Manchester-OOK (850 nm IR • DC-balanced, zero flicker):</text>
+        <polyline points="20,136 60,136 60,114 100,114 100,136 140,136 140,136 140,114 180,114 180,136 220,136 220,114 260,114 260,136 300,136 300,136 300,114 340,114" fill="none" stroke="#0f766e" stroke-width="2.5" />
+        <g font-family="ui-monospace, monospace" font-size="10" fill="#0f766e" text-anchor="middle">
+          <text x="60" y="149">0 (01)</text>
+          <text x="140" y="149">1 (10)</text>
+          <text x="220" y="149">0 (01)</text>
+          <text x="300" y="149">1 (10)</text>
+        </g>
+        <text x="395" y="129" font-size="10.5" fill="#5b6370">≤ 8 cm: 100 kbps (20 nJ/bit)  •  8–20 cm: 50 kbps  •  20–35 cm: 10 kbps  •  &gt;35 cm: BLE 5.4</text>
+      </svg>
+      <figcaption><strong>Figure 4.</strong> Shared <code>NSL v1</code> binary wire frame with replay-guarded 16-bit nonce and CCITT CRC-16 trailer, paired with DC-balanced IEEE 802.3 Manchester-OOK optical signaling.</figcaption>
+    </figure>
+
+    <h2 class="sec">6. Heartbeat (PPG), Breath (RSA) &amp; Daily Fitness</h2>
+    <p>Rather than adding a power-hungry secondary sensor for breathing, Neura S Link extracts respiration directly from the finger-artery PPG pulse wave via <strong>Respiratory Sinus Arrhythmia (RSA)</strong>—tiny rhythmic beat-period shifts and baseline swells caused by inhalation and exhalation.</p>
+
+    <figure>
+      <svg viewBox="0 0 820 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dual Purpose PPG Heartbeat and Breath Extraction Diagram">
+        <!-- PPG wave -->
+        <rect x="20" y="18" width="330" height="134" rx="12" fill="#fcfbf8" stroke="#e3ddd2" />
+        <text x="34" y="38" font-size="11" font-weight="700" fill="#be4b5a">Finger-Artery PPG Signal (1 Optical Sensor)</text>
+        <path d="M 32 108 L 58 108 C 66 108, 70 50, 78 50 C 86 50, 88 94, 96 86 C 102 80, 108 106, 128 106 L 154 106 C 162 106, 166 44, 174 44 C 182 44, 184 90, 192 82 C 198 76, 204 104, 224 104 L 250 104 C 258 104, 262 56, 270 56 C 278 56, 280 98, 288 90 C 294 84, 300 108, 336 108" fill="none" stroke="#be4b5a" stroke-width="2.4" />
+        <!-- Breath envelope -->
+        <path d="M 32 128 Q 108 114, 184 128 T 336 128" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="4 3" />
+        <text x="34" y="143" font-size="9.5" fill="#0f766e">Slow respiratory envelope (RSA baseline + IBI shift)</text>
+
+        <!-- Arrows -->
+        <line x1="352" y1="62" x2="404" y2="52" stroke="#be4b5a" stroke-width="2" />
+        <line x1="352" y1="115" x2="404" y2="122" stroke="#0f766e" stroke-width="2" />
+
+        <!-- Cardiac output box -->
+        <rect x="408" y="20" width="194" height="62" rx="10" fill="#fdf2f4" stroke="#f1cfd5" />
+        <text x="505" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#881337">Heartbeat Metrics</text>
+        <text x="505" y="59" text-anchor="middle" font-size="9.8" fill="#5b6370">HR (bpm) • IBI (ms) • HRV</text>
+        <text x="505" y="73" text-anchor="middle" font-size="9.5" fill="#881337">SpO₂ &amp; Signal Quality (SQI)</text>
+
+        <!-- Breath output box -->
+        <rect x="408" y="92" width="194" height="62" rx="10" fill="#eef6f5" stroke="#cce5e2" />
+        <text x="505" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">Breath Metrics (0 µW extra)</text>
+        <text x="505" y="131" text-anchor="middle" font-size="9.8" fill="#5b6370">Resp Rate (brpm) • Phase</text>
+        <text x="505" y="145" text-anchor="middle" font-size="9.5" fill="#0f766e">Coherence &amp; Guided Pacers</text>
+
+        <!-- Final Frame -->
+        <line x1="602" y1="51" x2="636" y2="79" stroke="#334155" stroke-width="1.8" />
+        <line x1="602" y1="123" x2="636" y2="95" stroke="#334155" stroke-width="1.8" />
+        <rect x="640" y="48" width="160" height="78" rx="12" fill="#1a1e24" />
+        <text x="720" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">12B VITALS_STREAM</text>
+        <text x="720" y="94" text-anchor="middle" font-size="9.5" fill="#ccfbf1">~5.0 µWh per 10s burst</text>
+        <text x="720" y="110" text-anchor="middle" font-size="9" fill="#cbd5e1">Haptic + LED Coaching</text>
+      </svg>
+      <figcaption><strong>Figure 5.</strong> Extracting both cardiac pulse metrics and breathing rate from a single optical PPG sensor using Respiratory Sinus Arrhythmia (RSA) modulation, eliminating extra hardware draw.</figcaption>
+    </figure>
+
+    <h2 class="sec">7. Verification Summary &amp; Limitations</h2>
+    <table>
+      <thead>
+        <tr><th>Subsystem</th><th>Verification Method</th><th>Result</th></tr>
+      </thead>
+      <tbody>
+        <tr class="highlight"><td>NSL v1 Codec &amp; Security</td><td>CRC-16 vector (<code>0x29B1</code>), Manchester (<code>0x9966</code>), tamper &amp; replay tests</td><td>Pass (6/6)</td></tr>
+        <tr><td>Harvest &amp; Optical Physics</td><td>Monotonic lux curve, 500 lux surplus (+17.5 µW), inverse-square fallback</td><td>Pass (3/3)</td></tr>
+        <tr><td>Fitness &amp; Vitals Frames</td><td>16B <code>FITNESS_SNAPSHOT</code> &amp; 12B <code>VITALS_STREAM</code> round-trips, HR zones, RSA</td><td>Pass (6/6)</td></tr>
+        <tr><td>AI Gateway &amp; HTTP API</td><td>Live endpoints + loopback binding + <code>403</code> path-traversal defense</td><td>Pass (4/4)</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>Key limitations for future hardware revisions:</strong> sustained multi-milliwatt voice streaming or continuous 1 Hz workouts still require outdoor daylight bursts (&ge;8k lux) or a 3 mAh thin-film buffer; motion artifacts during heavy running call for accelerometer-referenced LMS filtering in v2 firmware; route GPS delegates to a companion phone; and single-lead ECG awaits a conductive top titanium electrode.</p>
+
+    <h2 class="sec">References</h2>
+    <ol class="refs">
+      <li>e-peas SA. <em>AEM10941 High-Efficiency Ambient Energy Harvesting PMIC Datasheet.</em></li>
+      <li>Nordic Semiconductor. <em>nRF54L15 Ultra-Low-Power Wireless SoC Product Specification.</em></li>
+      <li>Bosch Sensortec. <em>BMA400 Ultra-Low-Power Triaxial Accelerometer Datasheet.</em></li>
+      <li>Analog Devices / Maxim. <em>MAX30101 Pulse Oximeter and Heart-Rate Sensor Datasheet.</em></li>
+      <li>Texas Instruments. <em>TMP117 High-Accuracy Digital Temperature Sensor Datasheet.</em></li>
+      <li>Charlton, P. H. et al. (2018). <em>Breathing Rate Estimation from the ECG and PPG: A Review.</em> IEEE Rev. Biomed. Eng.</li>
+      <li>IEEE Std 802.3. <em>Manchester Encoding Specification for Physical Layer Signaling.</em></li>
+      <li>Komine, T., &amp; Nakagawa, M. (2004). <em>Fundamental Analysis for Visible-Light Communication System Using LED Lights.</em> IEEE TCE.</li>
+    </ol>
+
+    <div class="paper-footer">
+      <span><strong>Author:</strong> Subrat Sahu &bull; &copy; 2026 Subrat Sahu. All rights reserved.</span>
+      <span>Neura S Link &mdash; Calm, charge-free, self-hosted personal computing.</span>
+    </div>
+  </article>
+</body>
+</html>

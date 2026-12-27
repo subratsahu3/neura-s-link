@@ -1,0 +1,8 @@
+[project]
+name = "neura-s-link-gateway"
+version = "0.1.0"
+description = "Self-hosted AI gateway, NSL v1 binary protocol codec, and light-harvesting physics simulator for Neura S Link"
+authors = [{ name = "Subrat Sahu" }]
+license = { text = "All Rights Reserved - Copyright (c) 2026 Subrat Sahu" }
+requires-python = ">=3.10"
+dependencies = []

@@ -1,0 +1,45 @@
+{
+  "project": "neura-s-link",
+  "revision": "v0.1.0-proto",
+  "pcb": {
+    "type": "rigid-flex",
+    "layers": 4,
+    "flex_thickness_mm": 0.12,
+    "rigid_thickness_mm": 0.45,
+    "outer_diameter_mm": 23.6,
+    "inner_diameter_mm": 19.0,
+    "width_mm": 7.5,
+    "target_ip_rating": "IP68"
+  },
+  "components": [
+    { "ref": "PV1-PV4", "role": "Ambient Light Harvesting", "part": "Perovskite/a-Si 4-Arc Flex Array (2.2 cm2)", "rail": "V_PV", "avg_power_uw": -43.0, "est_usd": 14.0 },
+    { "ref": "U1", "role": "MPPT Harvester PMIC", "part": "e-peas AEM10941", "rail": "V_STOR", "avg_power_uw": 1.2, "est_usd": 4.8 },
+    { "ref": "C_BUF", "role": "Supercap Storage (Opt A)", "part": "EDLC 100 mF 2.5V Curved", "rail": "V_STOR", "avg_power_uw": 1.0, "est_usd": 8.5 },
+    { "ref": "BAT1", "role": "Solid-State Cell (Opt B)", "part": "Thin-Film Li-Ion 3.0 mAh 3.8V", "rail": "V_STOR", "avg_power_uw": 0.3, "est_usd": 12.0 },
+    { "ref": "U2", "role": "MCU + BLE 5.4 + NFC", "part": "Nordic nRF54L15", "rail": "VDD_CORE", "avg_power_uw": 4.2, "est_usd": 4.2 },
+    { "ref": "U3", "role": "Optical TX (850nm IR)", "part": "OSRAM SFH 4059SR", "rail": "VDD_OPT", "avg_power_uw": 1.0, "est_usd": 0.65 },
+    { "ref": "U4", "role": "Optical RX Photodiode", "part": "Vishay VEMD1060X01", "rail": "VDD_OPT", "avg_power_uw": 0.5, "est_usd": 0.55 },
+    { "ref": "U5", "role": "PPG HR/SpO2 Sensor", "part": "ADI MAX30101 / ADPD144RI", "rail": "VDD_SENS", "avg_power_uw": 12.0, "est_usd": 3.9 },
+    { "ref": "U6", "role": "Skin Temp Sensor", "part": "TI TMP117", "rail": "VDD_SENS", "avg_power_uw": 0.4, "est_usd": 1.6 },
+    { "ref": "U7", "role": "IMU Tap-Wake", "part": "Bosch BMA400", "rail": "VDD_CORE", "avg_power_uw": 0.3, "est_usd": 1.8 },
+    { "ref": "MK1", "role": "PDM Voice Burst Mic", "part": "Knowles SPH0641LU4H-1", "rail": "VDD_SENS", "avg_power_uw": 0.0, "est_usd": 1.9 },
+    { "ref": "M1", "role": "Micro-LRA Haptic", "part": "4mm Coin LRA + Driver", "rail": "VDD_OPT", "avg_power_uw": 3.0, "est_usd": 3.2 },
+    { "ref": "ANT1", "role": "BLE/NFC Flex Antenna", "part": "2.4GHz Dipole + 13.56MHz Coil", "rail": "RF", "avg_power_uw": 0.0, "est_usd": 1.5 }
+  ],
+  "nets": [
+    { "name": "V_PV", "from": ["PV1-PV4"], "to": ["U1.SRC"], "voltage_range_v": [0.38, 3.6] },
+    { "name": "V_STOR", "from": ["U1.BATT"], "to": ["C_BUF", "BAT1", "U2.SAADC"], "voltage_range_v": [1.0, 3.8] },
+    { "name": "VDD_CORE", "from": ["U1.LVOUT"], "to": ["U2.VDD", "U7.VDD"], "voltage_v": 1.8 },
+    { "name": "VDD_SENS", "from": ["Q_SENS.DRAIN"], "to": ["U5.VDD", "U6.VDD", "MK1.VDD"], "voltage_v": 1.8 },
+    { "name": "VDD_OPT", "from": ["U1.HVOUT"], "to": ["U3.ANODE", "U4.VDD", "M1.VDD"], "voltage_v": 3.0 },
+    { "name": "I2C0_SDA", "from": ["U2.P1_04"], "to": ["U5.SDA", "U6.SDA", "U7.SDA"] },
+    { "name": "I2C0_SCL", "from": ["U2.P1_05"], "to": ["U5.SCL", "U6.SCL", "U7.SCL"] },
+    { "name": "OPT_TX_PWM", "from": ["U2.P1_10"], "to": ["Q_OPT.GATE"] },
+    { "name": "OPT_RX_IN", "from": ["U4.OUT"], "to": ["U2.P1_11"] },
+    { "name": "IMU_INT1", "from": ["U7.INT1"], "to": ["U2.P0_02"] },
+    { "name": "HAPTIC_DRV", "from": ["U2.P1_13"], "to": ["M1.EN"] },
+    { "name": "PDM_CLK", "from": ["U2.P2_00"], "to": ["MK1.CLK"] },
+    { "name": "PDM_DATA", "from": ["MK1.DATA"], "to": ["U2.P2_01"] },
+    { "name": "NFC_COIL", "from": ["U2.NFC1", "U2.NFC2"], "to": ["ANT1.NFC"] }
+  ]
+}
