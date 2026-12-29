@@ -19,3 +19,6 @@ build/
 Thumbs.db
 *.exe
 *.o
+
+# Security & cache hygiene
+security-artifacts/
