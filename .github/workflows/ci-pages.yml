@@ -58,7 +58,7 @@ jobs:
           mkdir -p _site
           cp -r web/* _site/
           cp hardware/ring_flex_netlist.json _site/ring_flex_netlist.json
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
       - id: deployment
